@@ -5,4 +5,6 @@ class Prospect:
         self.school = school
         self.forty_time = forty_time
         self.score = score
-        
+
+    def __str__(self):
+        return f"{self.name} ({self.position}, {self.school}) - {self.score}"
