@@ -1,10 +1,11 @@
 from Maxheap import Maxheap
 from Pick import Pick
 from Prospect import Prospect
+from LinkedStack import LinkedStack
 class Draftboard:
     def __init__(self, teams):
         self.prospect_board = Maxheap() 
-        self.pick_history = None
+        self.pick_history = LinkedStack()
         self.current_pick = 1
         self.teams = teams
 
@@ -44,8 +45,19 @@ class Draftboard:
 
         team = self.teams[self.current_pick - 1]
         pick = Pick(self.current_pick, team, removed)
+        self.pick_history.push(pick)
         self.current_pick = self.current_pick + 1
         return pick
 
     def undo_pick(self):
-        pass
+        if self.pick_history.is_empty():
+            return None
+        pick = self.pick_history.pop()
+        if pick is None:
+            return None
+        self.prospect_board.insert(pick.prospect)
+        self.current_pick = self.current_pick - 1
+        return pick
+
+    def sorted_ranked_prospects(self):
+        return sorted(self.prospect_board.heap_list, key=lambda p: p.score, reverse=True)
