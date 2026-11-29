@@ -38,8 +38,14 @@ class DraftboardGUI:
             entry.pack()
         tk.Button(root, text="Add to board", command=self.add).pack(pady=5)
 
-        self.recent = tk.Label(root, justify="left")
-        self.recent.pack()
+        tk.Label(root, text="Recent picks:").pack()
+        picks_row = tk.Frame(root)
+        picks_row.pack(padx=10)
+        self.recent = tk.Listbox(picks_row, width=70, height=6)
+        self.recent.pack(side="left")
+        picks_scroll = tk.Scrollbar(picks_row, command=self.recent.yview)
+        picks_scroll.pack(side="left", fill="y")
+        self.recent.config(yscrollcommand=picks_scroll.set)
         self.status = tk.Label(root, fg="red")
         self.status.pack()
 
@@ -107,10 +113,13 @@ class DraftboardGUI:
         for i, p in enumerate(self.view):
             self.listbox.insert("end", f"{i + 1}. {p} | 40: {p.forty_time}")
 
-        text = "Recent picks:\n"
-        for pick in self.board.pick_history.to_list()[:3]:
-            text += f"#{pick.pick_number} {pick.team} - {pick.prospect.name}\n"
-        self.recent.config(text=text)
+        recent_picks = []
+        for pick in self.board.pick_history.to_list():
+            recent_picks.append(f"#{pick.pick_number} {pick.team} - {pick.prospect} | 40: {pick.prospect.forty_time}")
+        self.recent.delete(0, "end")
+        for pick_text in reversed(recent_picks):
+            self.recent.insert("end", pick_text)
+        self.recent.see("end") 
 
 
 if __name__ == "__main__":
