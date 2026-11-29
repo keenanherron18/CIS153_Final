@@ -1,17 +1,24 @@
 import tkinter as tk
 from Draftboard import Draftboard
 from Prospect import Prospect
-
+from selection_sort import *
 
 class DraftboardGUI:
     def __init__(self, root, board):
         self.board = board
         self.view = []
+        self.sort_function = by_rank
 
         root.title("Draft Day Board")
 
         self.header = tk.Label(root, font=("Arial", 14, "bold"))
         self.header.pack(pady=5)
+
+        sort_row = tk.Frame(root)
+        sort_row.pack(pady=2)
+        tk.Label(sort_row, text="Sort by:").pack(side="left")
+        for text, function in [("Rank", by_rank), ("Name", by_name), ("Position", by_position), ("40 time", by_forty_time)]:
+            tk.Button(sort_row, text=text, command=lambda f=function: self.set_sort(f)).pack(side="left", padx=2)
 
         self.listbox = tk.Listbox(root, width=70, height=12)
         self.listbox.pack(padx=10)
@@ -36,6 +43,10 @@ class DraftboardGUI:
         self.status = tk.Label(root, fg="red")
         self.status.pack()
 
+        self.refresh()
+
+    def set_sort(self, sort_function):
+        self.sort_function = sort_function
         self.refresh()
 
     def draft(self):
@@ -78,6 +89,12 @@ class DraftboardGUI:
         self.status.config(text="")
         self.refresh()
 
+        self.board.add_prospect(Prospect(name, self.position.get().strip().upper(), self.school.get().strip(), forty, score))
+        for box in (self.name, self.position, self.school, self.forty, self.score):
+            box.delete(0, "end")
+        self.status.config(text="")
+        self.refresh()
+
     def refresh(self):
         if self.board.current_pick > len(self.board.teams):
             self.header.config(text="Draft complete")
@@ -85,10 +102,10 @@ class DraftboardGUI:
             team = self.board.teams[self.board.current_pick - 1]
             self.header.config(text=f"Pick #{self.board.current_pick} - {team}")
 
-        self.view = self.board.sorted_ranked_prospects()
+        self.view = self.board.sorted_ranked_prospects(self.sort_function)
         self.listbox.delete(0, "end")
         for i, p in enumerate(self.view):
-            self.listbox.insert("end", f"{i + 1}. {p}")
+            self.listbox.insert("end", f"{i + 1}. {p} | 40: {p.forty_time}")
 
         text = "Recent picks:\n"
         for pick in self.board.pick_history.to_list()[:3]:

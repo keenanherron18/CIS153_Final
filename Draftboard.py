@@ -2,6 +2,7 @@ from Maxheap import Maxheap
 from Pick import Pick
 from Prospect import Prospect
 from LinkedStack import LinkedStack
+from selection_sort import by_rank
 class Draftboard:
     def __init__(self, teams):
         self.prospect_board = Maxheap() 
@@ -59,5 +60,5 @@ class Draftboard:
         self.current_pick = self.current_pick - 1
         return pick
 
-    def sorted_ranked_prospects(self):
-        return sorted(self.prospect_board.heap_list, key=lambda p: p.score, reverse=True)
+    def sorted_ranked_prospects(self, sort_function=by_rank):
+        return sort_function(self.prospect_board.heap_list)
