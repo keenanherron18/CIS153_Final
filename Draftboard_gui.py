@@ -114,11 +114,69 @@ class DraftboardGUI:
 
 
 if __name__ == "__main__":
-    board = Draftboard(["Broncos", "Chiefs", "Raiders"])
-    board.add_prospect(Prospect("Jeremiah Smith", "WR", "Ohio State", 4.32, 95.0))
-    board.add_prospect(Prospect("Colin Simmons", "LB", "Texas", 4.58, 91.3))
-    board.add_prospect(Prospect("Dylan Stewart", "LB", "South Carolina", 4.60, 91.1))
-    board.add_prospect(Prospect("Darian Mensah", "QB", "Miami", 4.75, 89.7))
+    teams = [
+        "Titans", "Chargers", "Dolphins", "Jets", "Jets", "Cardinals", "Buccaneers", "Saints",
+        "Falcons", "Ravens", "Raiders", "Eagles", "Texans", "Jets", "Commanders", "Patriots",
+        "Cowboys", "Seahawks", "Panthers", "Browns", "Steelers", "Browns", "Giants", "Bengals",
+        "Eagles", "Vikings", "Chiefs", "Lions", "Broncos", "Titans", "49ers", "Bills",
+    ]
+    board = Draftboard(teams)
+
+    players = [
+        ("Jeremiah Smith", "WR", "Ohio State", 4.32, 95.0),
+        ("Colin Simmons", "LB/ED", "Texas", 4.58, 91.3),
+        ("Dylan Stewart", "LB/ED", "South Carolina", 4.60, 91.1),
+        ("Leonard Moore", "CB", "Notre Dame", 4.45, 89.5),
+        ("Drew Mestemaker", "QB", "Oklahoma State", 4.75, 89.2),
+        ("Darian Mensah", "QB", "Miami", 4.75, 89.1),
+        ("Cam Coleman", "WR", "Texas", 4.42, 89.0),
+        ("Arch Manning", "QB", "Texas", 4.62, 89.0),
+        ("CJ Carr", "QB", "Notre Dame", 4.70, 88.7),
+        ("Will Echoles", "DT", "Ole Miss", 5.10, 88.6),
+        ("Ellis Robinson IV", "CB", "Georgia", 4.48, 88.5),
+        ("Cayden Green", "OT", "Missouri", 5.20, 88.4),
+        ("KJ Bolden", "S", "Georgia", 4.33, 87.8),
+        ("Jordan Seaton", "OT", "LSU", 5.00, 87.2),
+        ("Chris Cole", "LB", "Georgia", 4.55, 87.2),
+        ("Kyngstonn Viliamu-Asa", "LB", "Notre Dame", 4.65, 87.2),
+        ("Charlie Becker", "WR", "Indiana", 4.48, 87.1),
+        ("Trevor Goosby", "OT", "Texas", 4.80, 87.1),
+        ("Dante Moore", "QB", "Oregon", 4.90, 87.1),
+        ("Trey'Dez Green", "TE", "LSU", 4.65, 87.1),
+        ("Yhonzae Pierre", "LB/ED", "Alabama", 4.60, 87.1),
+        ("Carter Smith", "OT", "Indiana", 5.18, 87.0),
+        ("David Stone", "DT", "Oklahoma", 4.90, 86.9),
+        ("Trevor Lauck", "OT", "Iowa", 5.30, 86.8),
+        ("Kelley Jones", "CB", "Mississippi State", 4.42, 86.7),
+        ("Ashton Hampton", "CB", "Clemson", 4.43, 86.4),
+        ("KJ Duff", "WR", "Rutgers", 4.58, 86.4),
+        ("Jadan Baugh", "RB", "Florida", 4.46, 86.3),
+        ("Trinidad Chambliss", "QB", "Ole Miss", 4.45, 86.3),
+        ("Tae Johnson", "S", "Notre Dame", 4.50, 86.3),
+        ("A'Mauri Washington", "DT", "Oregon", 4.85, 86.3),
+        ("Jayden Maiava", "QB", "USC", 4.75, 86.3),
+        ("Justin Scott", "DT", "Miami", 4.90, 86.2),
+        ("Julian Sayin", "QB", "Ohio State", 4.70, 86.1),
+        ("Ahmad Hardy", "RB", "Missouri", 4.59, 86.0),
+        ("Jamari Johnson", "TE", "Oregon", 4.74, 85.9),
+        ("Nick Marsh", "WR", "Indiana", 4.38, 85.9),
+        ("Matayo Uiagalelei", "DE/ED", "Oregon", 4.85, 85.9),
+        ("Austin Siereveld", "OT", "Ohio State", 5.20, 85.9),
+        ("Kade Pieper", "OG", "Iowa", 5.20, 85.8),
+        ("A.J. Holmes Jr.", "DL", "Texas Tech", 4.95, 85.8),
+        ("Austin Simmons", "QB", "Missouri", 4.65, 85.8),
+        ("Greg Johnson", "C", "Minnesota", 5.25, 85.7),
+        ("Will Heldt", "DE/ED", "Clemson", 4.80, 85.6),
+        ("Damon Wilson II", "LB/ED", "Miami", 4.58, 85.5),
+        ("John Henry Daley", "DE/ED", "Michigan", 4.78, 85.5),
+        ("Zabien Brown", "CB", "Alabama", 4.34, 85.4),
+        ("Clev Lubin", "LB/ED", "Louisville", 4.65, 85.4),
+        ("Jacarrius Peak", "OT", "South Carolina", 5.10, 86.4),
+        ("Boubacar Traore", "DL/ED", "Notre Dame", 4.68, 86.4),
+    ]
+
+    for name, position, school, forty_time, score in players:
+        board.add_prospect(Prospect(name, position, school, forty_time, score))
 
     root = tk.Tk()
     DraftboardGUI(root, board)
